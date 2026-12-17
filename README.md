@@ -2,6 +2,8 @@
 
 Clinic booking widget: pick a service, a doctor and a free time slot, then confirm.
 
+Live: https://widget-blond.vercel.app
+
 React, TypeScript and Vite. All data is made up and nothing leaves the browser.
 
 ## Run
