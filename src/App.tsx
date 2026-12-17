@@ -54,7 +54,7 @@ export function App() {
   }, [step, confirmed])
 
   return (
-    <main className="page">
+    <main className={`page ${confirmed ? 'done' : ''}`}>
       <div className="intro">
         <h1>Онлайн-запись</h1>
         <p>Запишитесь на приём в удобное для вас время.</p>

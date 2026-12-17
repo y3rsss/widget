@@ -24,6 +24,12 @@ h1 {
   gap: 20px;
   align-items: start;
 }
+.page.done {
+  max-width: 740px;
+}
+.done .shell {
+  grid-template-columns: 1fr;
+}
 .workspace {
   overflow: hidden;
   /* clip, unlike hidden, lets the sticky .actions bar work */
