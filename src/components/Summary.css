@@ -34,7 +34,7 @@
 }
 .summary-field .pending {
   font-weight: 500;
-  color: #78867e;
+  color: var(--muted);
 }
 .duration {
   font-size: 13px;
