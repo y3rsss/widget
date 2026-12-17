@@ -138,13 +138,15 @@ export function App() {
             )}
           </footer>
         </div>
-        <Summary
-          service={service}
-          doctor={doctor}
-          day={day}
-          time={time}
-          startingPrice={Math.min(...services.map((s) => s.price))}
-        />
+        {!confirmed && (
+          <Summary
+            service={service}
+            doctor={doctor}
+            day={day}
+            time={time}
+            startingPrice={Math.min(...services.map((s) => s.price))}
+          />
+        )}
       </div>
       <div className="page-footer">© y3rsss</div>
     </main>

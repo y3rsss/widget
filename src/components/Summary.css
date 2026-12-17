@@ -70,33 +70,6 @@
 }
 @media (max-width: 950px) {
   .summary {
-    padding: 20px 24px;
-  }
-  .summary-items {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding: 18px 0;
-  }
-  .summary-total {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .summary-note {
-    margin-top: 10px;
-  }
-}
-@media (max-width: 560px) {
-  .summary {
-    padding: 18px 15px;
-  }
-  .summary-items {
-    grid-template-columns: 1fr 1fr;
-  }
-  .summary-field:last-of-type {
-    grid-column: 1/-1;
-  }
-  .summary-total strong {
-    font-size: 23px;
+    display: none;
   }
 }

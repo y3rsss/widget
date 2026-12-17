@@ -65,6 +65,7 @@ export function ReviewStep({
         <div>
           <dt>Стоимость</dt>
           <dd>{service && formatPrice(service.price)}</dd>
+          <dd className="review-note">Оплата в клинике</dd>
         </div>
       </dl>
     </div>

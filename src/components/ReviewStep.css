@@ -26,6 +26,11 @@
   grid-column: 1;
   line-height: 1.5;
 }
+.review .review-note {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
 .review button {
   grid-column: 2;
   grid-row: 1/3;
