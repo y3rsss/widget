@@ -9,6 +9,7 @@ type Props = {
   doctor: Doctor | null
   day: Day | null
   time: string | null
+  address: string
   confirmed: boolean
   onEdit: (step: Step) => void
 }
@@ -18,6 +19,7 @@ export function ReviewStep({
   doctor,
   day,
   time,
+  address,
   confirmed,
   onEdit,
 }: Props) {
@@ -55,6 +57,10 @@ export function ReviewStep({
               Изменить
             </button>
           )}
+        </div>
+        <div>
+          <dt>Адрес</dt>
+          <dd>{address}</dd>
         </div>
         <div>
           <dt>Стоимость</dt>

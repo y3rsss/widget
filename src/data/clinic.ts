@@ -14,6 +14,8 @@ export type Doctor = {
   services: string[]
 }
 
+export const clinicAddress = 'Алматы, ул. Жандосова, 58'
+
 export const services: Service[] = [
   {
     id: 'therapy',

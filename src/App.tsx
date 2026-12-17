@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { services } from './data/clinic'
+import { clinicAddress, services } from './data/clinic'
 import { useBooking } from './useBooking'
 import { Icon } from './components/Icon'
 import { Stepper } from './components/Stepper'
@@ -73,7 +73,7 @@ export function App() {
             </h2>
             <p className="subheading">
               {confirmed
-                ? 'Вы выбрали время для визита. Детали записи приведены ниже.'
+                ? 'Приходите за 10 минут до начала приёма.'
                 : subheadings[step]}
             </p>
             {step === 0 && (
@@ -107,6 +107,7 @@ export function App() {
                 doctor={doctor}
                 day={day}
                 time={time}
+                address={clinicAddress}
                 confirmed={confirmed}
                 onEdit={goToStep}
               />
