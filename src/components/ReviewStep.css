@@ -1,0 +1,39 @@
+.review dl {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.review dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5ebe7;
+}
+.review dl > div:last-child {
+  border: 0;
+}
+.review dt {
+  color: var(--muted);
+  font-size: 13px;
+  grid-column: 1;
+}
+.review dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  grid-column: 1;
+  line-height: 1.5;
+}
+.review button {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 0;
+}

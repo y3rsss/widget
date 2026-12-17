@@ -1,0 +1,85 @@
+.stepper {
+  display: flex;
+  padding: 22px 28px;
+  align-items: center;
+  border-bottom: 1px solid #e5ebe7;
+  gap: 8px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #74837b;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.step:last-child {
+  flex: 0;
+}
+.step:not(:last-child)::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #dfe7e2;
+  margin-left: 3px;
+}
+.step.complete::after {
+  background: #a6c9b8;
+}
+.step-number {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: #f1f4f2;
+  border-radius: 50%;
+  font-weight: 750;
+  color: #75837c;
+}
+.step.current {
+  color: var(--accent);
+  font-weight: 800;
+}
+.step.current .step-number {
+  background: var(--accent);
+  color: white;
+}
+.step.complete {
+  color: var(--accent);
+}
+.step.complete .step-number {
+  background: #e1efe7;
+  color: var(--accent);
+}
+@media (max-width: 560px) {
+  .stepper {
+    padding: 15px 10px;
+    gap: 5px;
+  }
+  .step {
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+  }
+  .step:last-child {
+    flex: 1;
+  }
+  .step:not(:last-child)::after {
+    display: none;
+  }
+  .step-number {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+  }
+}

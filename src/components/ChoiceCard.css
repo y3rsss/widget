@@ -1,0 +1,75 @@
+.choices {
+  display: grid;
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 80px;
+  text-align: left;
+  padding: 15px 16px;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.choice-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.choice-title strong {
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.choice-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.radio-mark {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  border: 1.5px solid #a9bbb3;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.selected .radio-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.selected .radio-mark::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: white;
+}
+@media (max-width: 560px) {
+  .choice {
+    min-height: 78px;
+    padding: 12px 10px;
+    gap: 9px;
+  }
+  .choice-title strong {
+    font-size: 14px;
+  }
+  .choice-desc {
+    font-size: 12px;
+  }
+  .radio-mark {
+    width: 17px;
+    height: 17px;
+  }
+}

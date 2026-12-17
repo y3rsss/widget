@@ -1,0 +1,22 @@
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #e6f0e9;
+  color: #3b6e55;
+  font-size: 16px;
+  font-weight: 800;
+}
+.doctor-availability {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 650;
+}
+@media (max-width: 560px) {
+  .avatar {
+    flex-basis: 41px;
+    height: 41px;
+  }
+}
