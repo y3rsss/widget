@@ -26,6 +26,8 @@ h1 {
 }
 .workspace {
   overflow: hidden;
+  /* clip, unlike hidden, lets the sticky .actions bar work */
+  overflow: clip;
 }
 .content {
   padding: 27px 28px 26px;
@@ -61,6 +63,9 @@ h1 {
   border-top: 1px solid #e5ebe7;
   padding: 18px 28px;
   gap: 12px;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
 }
 .primary {
   background: var(--accent);
