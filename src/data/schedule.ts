@@ -10,6 +10,7 @@ export type Day = {
 export type Slots = { morning: string[]; afternoon: string[] }
 
 const zone = 'Asia/Almaty'
+const leadMinutes = 60
 const fmt = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('ru-KZ', { ...options, timeZone: zone })
 export function getDays(count = 7): Day[] {
@@ -43,21 +44,29 @@ const afternoon = [
   '16:00',
   '16:30',
 ]
-export function getSlots(doctor: Doctor, day: Day, minutes: number): Slots {
+const toMinutes = (time: string) =>
+  Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
+export function getSlots(
+  doctor: Doctor,
+  day: Day,
+  minutes: number,
+  now = new Date(),
+): Slots {
   const seed = doctor.id.charCodeAt(0) + day.index
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: zone,
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
-  }).formatToParts(new Date())
+  }).formatToParts(now)
   const clock = parts
     .filter((p) => p.type === 'hour' || p.type === 'minute')
     .map((p) => p.value)
     .join(':')
+  const earliest = toMinutes(clock) + leadMinutes
   const available = (slot: string, i: number) =>
     (seed + i) % 4 !== 0 &&
-    (day.index !== 0 || slot > clock) &&
+    (day.index !== 0 || toMinutes(slot) >= earliest) &&
     (minutes !== 45 || i % 2 === 0)
   return {
     morning: morning.filter(available),

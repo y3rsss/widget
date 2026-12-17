@@ -28,3 +28,14 @@ test('future dates have valid ordered unique slots for every doctor', () => {
     assert.ok(all.every((s) => /^\d{2}:\d{2}$/.test(s)))
   }
 })
+test('today only offers slots at least an hour from now', () => {
+  const today = getDays()[0]
+  // 14:10 in almaty
+  const now = new Date('2026-12-17T09:10:00Z')
+  for (const doctor of doctors) {
+    const slots = getSlots(doctor, today, 30, now)
+    const all = [...slots.morning, ...slots.afternoon]
+    assert.ok(all.length > 0)
+    assert.ok(all.every((s) => s >= '15:10'))
+  }
+})
